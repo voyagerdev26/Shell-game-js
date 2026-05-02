@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shell Game 🎪</title>
+  <link href="./style.css" rel="stylesheet"></link>
+   
+</head>
+<body>
+
+
+<!-- 
+     SCREEN 1: WELCOME-->
+<div id="welcomeScreen">
+  <div style="font-size: 4rem">🎪</div>
+  <h1>Shell Game</h1>
+  <p>Watch the ball go under a cup. Cups shuffle. Then pick the right cup to WIN!</p>
+
+  <div style="background:#16213e; border:2px solid #ffd700; border-radius:12px; padding:20px; margin-top:10px;">
+    <p style="color:#ffd700; font-size:1rem; margin-bottom:8px;">💡 How it works</p>
+    <p style="color:#ccc; font-size:0.95rem; line-height:1.6;">
+      You start with ₹500 cash.<br>
+      Place a bet (₹20 / ₹40 / ₹80).<br>
+      If you WIN → you get 1.5× your bet extra.<br>
+      If you LOSE → you lose the bet amount.
+    </p>
+  </div>
+
+  <button id="playBtn" onclick="showGame()">🎲 Play Now</button>
+</div>
+
+
+<!--  
+     SCREEN 2: GAME
+  -->
+<div id="gameScreen">
+
+  <!-- Cash & Stats -->
+  <div id="topBar">
+    <span>💰 Cash: <span id="cashAmt">₹500</span></span>
+    <span>✅ Wins: <span id="winsAmt">0</span></span>
+    <span>❌ Losses: <span id="lossAmt">0</span></span>
+  </div>
+
+  <!-- Level chooser -->
+  <div class="level-row">
+    <label>Level:</label>
+    <button class="lvlBtn active" id="easyBtn" onclick="setLevel('easy')">😊 Easy</button>
+    <button class="lvlBtn"        id="hardBtn" onclick="setLevel('hard')">🔥 Hard</button>
+  </div>
+
+  <!-- Bet chooser -->
+  <div class="bet-row">
+    <label>Bet:</label>
+    <button class="betBtn active" id="b20" onclick="setBet(20)">₹20</button>
+    <button class="betBtn"        id="b40" onclick="setBet(40)">₹40</button>
+    <button class="betBtn"        id="b80" onclick="setBet(80)">₹80</button>
+  </div>
+
+  <!-- Message to player -->
+  <div id="message">Press Start to play!</div>
+
+  <!-- ── The Cups ── -->
+  <div id="cupsArea">
+    <!--
+      Each cup-wrapper holds:
+        .ball   → red ball (shown only when cup is lifted)
+        .cup    → the visual cup shape
+        .cup-label → "Cup 1" etc.
+
+      We move cup-wrappers left/right using translateX in JS.
+    -->
+      <div class="cup-wrapper" id="cw0" style="left: 50px">
+        <div class="ball" id="ball0"></div>
+        <div class="cup"  id="cup0" onclick="pickCup(0)"></div>
+        <div class="cup-label">Cup 1</div>
+      </div>
+
+      <div class="cup-wrapper" id="cw1" style="left: 185px">
+        <div class="ball" id="ball1"></div>
+        <div class="cup"  id="cup1" onclick="pickCup(1)"></div>
+        <div class="cup-label">Cup 2</div>
+      </div>
+
+      <div class="cup-wrapper" id="cw2" style="left: 320px">
+        <div class="ball" id="ball2"></div>
+        <div class="cup"  id="cup2" onclick="pickCup(2)"></div>
+        <div class="cup-label">Cup 3</div>
+      </div>
+  </div>
+
+  <!-- Start button -->
+  <button id="startBtn" onclick="startRound()">🎲 Start Round</button>
+
+  <!-- Round history dots -->
+  <div style="color:#aaa; font-size:0.85rem;">Round history:</div>
+  <div id="history"></div>
+
+</div>
+
+
+<!-- 
+     RESULT POPUP
+  -->
+<div id="resultPopup">
+  <div id="resultBox">
+    <div id="resultEmoji" style="font-size:3rem"></div>
+    <h2 id="resultTitle"></h2>
+    <p  id="resultMsg"></p>
+    <div class="amount" id="resultAmount"></div>
+    <button id="playAgainBtn" onclick="closeResult()">Play Again</button>
+  </div>
+</div>
+
+
+<!--  
+     BROKE POPUP
+  -->
+<div id="brokePopup">
+  <div id="brokeBox">
+    <div style="font-size:3rem">😢</div>
+    <h2>Out of Cash!</h2>
+    <p>You've lost all your money. Try again?</p>
+    <button id="restartBtn" onclick="resetGame()">🔄 Restart (₹500)</button>
+  </div>
+</div>
+
+
+<script src="./script.js"></script>
+</body>
+</html>
